@@ -1,0 +1,280 @@
+/* Trenerr — сайт-реклама в стиле приложения: токены, карточки, шрифт и цвета — из приложения (графика/ПРАВИЛА.md),
+   а раскладка — сайтовая: шапка, широкие блоки, крупная демонстрация. Токены — из приложения (графика/ПРАВИЛА.md, card() в коде).
+   Логические свойства (inline/block) — чтобы языки справа налево включались через dir="rtl".
+   Лёгкий уровень — по умолчанию; эффекты только под .rich. Анимируем только transform и opacity. */
+:root {
+  --bg:#f2f2f7; --card:#fff; --fg:#000; --muted:#6c6c70; --sep:rgba(60,60,67,.18); --accent:#fa7321; --tint:rgba(250,115,33,.12);
+  --frame:#1c1c1e; --frame-line:transparent;
+  --pad:16px; --r:20px; --r-btn:14px; --gap:12px;
+  --large-title:clamp(28px, 8.5vw, 34px); --title2:20px; --body:17px; --foot:16px;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#000; --card:#1c1c1e; --fg:#fff; --muted:#98989f; --sep:rgba(84,84,88,.55); --tint:rgba(250,115,33,.2); --frame:#2c2c2e; --frame-line:#48484a; }
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--fg); font:var(--body)/1.35 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  min-block-size:100vh; min-block-size:100dvh; overflow-x:hidden; -webkit-tap-highlight-color:transparent; }
+main, header.site, footer.site { max-inline-size:1120px; margin-inline:auto;
+  padding-inline:max(var(--pad), env(safe-area-inset-left)) max(var(--pad), env(safe-area-inset-right)); }
+main { container-type:inline-size; padding-block-end:40px; }
+img { max-inline-size:100%; }
+picture { display:block; }
+a { color:var(--accent); }
+button { font:inherit; -webkit-appearance:none; appearance:none; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+
+/* шапка сайта */
+header.site { display:flex; align-items:center; gap:8px; min-block-size:60px; padding-block-start:env(safe-area-inset-top); }
+.brand { display:inline-flex; align-items:center; gap:10px; min-block-size:44px; color:var(--fg); text-decoration:none; font-weight:700; font-size:20px; }
+.brand img { border-radius:9px; }
+.links { display:none; margin-inline-start:auto; gap:4px; }
+.links a { display:inline-flex; align-items:center; min-block-size:44px; padding-inline:12px; border-radius:999px; color:var(--fg); text-decoration:none; font-size:var(--foot); }
+.links a:hover, .links a[aria-current] { color:var(--accent); }
+header.site .pill { margin-inline-start:auto; }
+.links ~ .pill { margin-inline-start:4px; }
+@media (min-width: 760px) { .links { display:flex; } }
+.pill { display:inline-flex; align-items:center; justify-content:center; min-block-size:44px; min-inline-size:44px; padding-inline:14px; border-radius:999px;
+  background:var(--card); color:var(--accent); font-weight:600; font-size:var(--foot); text-decoration:none; }
+.offer { display:flex; justify-content:center; align-items:center; gap:8px; padding:6px var(--pad); background:var(--tint); }
+.offer button { min-block-size:44px; padding-inline:14px; border:0; border-radius:999px; background:transparent; color:var(--muted); font-size:var(--foot); cursor:pointer; }
+.back { display:inline-flex; align-items:center; min-block-size:44px; color:var(--accent); text-decoration:none; font-size:var(--body); }
+.title { display:flex; align-items:center; gap:12px; margin-block:4px 16px; }
+.title picture, .title img { inline-size:60px; block-size:60px; border-radius:14px; flex:none; }
+.big-ic { font-size:34px; line-height:1; }
+h1 { font-size:var(--large-title); line-height:1.2; font-weight:700; margin:0; letter-spacing:-.01em; }
+.sub { margin:0; color:var(--muted); }
+.sh { font-size:var(--title2); font-weight:700; margin-block:28px 10px; margin-inline:4px; display:flex; align-items:center; gap:8px; }
+
+/* карточка и строки, как inset grouped в iOS */
+.card { background:var(--card); border-radius:var(--r); padding:var(--pad); }
+.list { background:var(--card); border-radius:var(--r); padding:0; margin:0; list-style:none; overflow:hidden; }
+.row { display:flex; align-items:center; gap:12px; min-block-size:52px; padding:10px var(--pad); color:var(--fg); text-decoration:none; position:relative; }
+.list > li + li > .row::before { content:""; position:absolute; inset-block-start:0; inset-inline:60px 0; border-block-start:1px solid var(--sep); }
+.row .ic { flex:0 0 32px; block-size:32px; display:grid; place-items:center; border-radius:8px; background:var(--tint); font-size:18px; line-height:1; }
+.row .t { flex:1; min-inline-size:0; }
+.row .t small { display:block; color:var(--muted); font-size:var(--foot); }
+a.row::after { content:"›"; color:var(--muted); font-size:26px; line-height:1; margin-inline-start:4px; }
+[dir="rtl"] a.row::after { content:"‹"; }
+a.row:active { background:var(--sep); }
+
+/* первый экран */
+.lead { margin:0 0 12px; }
+.hero { display:grid; gap:24px; align-items:center; padding-block:12px 8px; }
+.kicker { margin:0 0 8px; color:var(--accent); font-weight:700; }
+.hero h1 { font-size:clamp(38px, 10.5vw, 68px); line-height:1.08; letter-spacing:-.02em; margin-block-end:14px; }
+.hero .lead { font-size:clamp(17px, 2.2vw, 21px); color:var(--muted); max-inline-size:32em; margin-block-end:20px; }
+.ctas { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.cta { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-block-size:52px; padding-inline:22px; border-radius:999px;
+  background:var(--accent); color:#fff; font-weight:700; text-decoration:none; font-size:var(--body); }
+.cta:active { transform:scale(.97); }
+.cta.quiet { background:var(--tint); color:var(--accent); }
+.cta.off { background:var(--card); color:var(--muted); cursor:default; } .cta.off:active { transform:none; }
+.cta.off small { padding:2px 8px; border-radius:999px; background:var(--tint); color:var(--accent); font-size:14px; font-weight:600; }
+.free { margin:14px 0 0; color:var(--muted); font-size:var(--foot); }
+.soon { margin:12px 0 0; color:var(--muted); font-size:var(--foot); } .soon b { color:var(--fg); font-weight:600; }
+/* на телефоне «камера» сразу под заголовком */
+.htxt { display:contents; }
+.hero .kicker { order:1; } .hero h1 { order:2; margin-block-end:0; } .hvis { order:3; } .hero .lead { order:4; margin-block-end:0; }
+.ctas { order:5; } .soon { order:6; } .free { order:7; }
+.hero { gap:14px; }
+@container (min-width: 860px) { .hero { grid-template-columns:1.05fr 1fr; gap:40px; padding-block:40px 24px; } .htxt { display:block; }
+  .hero h1 { margin-block-end:14px; } .hero .lead { margin-block-end:20px; } .tiles { grid-template-columns:repeat(4, minmax(0, 1fr)); } }
+
+/* «камера»: телефон лёжа, человек и счёт */
+tr-count { position:relative; display:block; aspect-ratio:19.5 / 9; border-radius:clamp(22px, 5vw, 40px); padding:clamp(8px, 1.6vw, 14px);
+  background:var(--frame); box-shadow:0 0 0 1px var(--frame-line); }
+tr-count::before { content:""; position:absolute; inset:clamp(8px, 1.6vw, 14px); border-radius:clamp(14px, 3.6vw, 28px);
+  background:linear-gradient(#dfe3ea 0 72%, #c8ccd4 72%); }
+@media (prefers-color-scheme: dark) { tr-count::before { background:linear-gradient(#2a2d33 0 72%, #1f2126 72%); } }
+tr-count .fig { position:absolute; inset-inline-start:9%; inset-block-end:16%; inline-size:72%; aspect-ratio:400 / 213; overflow:hidden; }
+tr-count .fig picture, tr-count .fig > picture img { display:block; inline-size:100%; block-size:100%; }
+tr-count .strip { position:absolute; inset:0; overflow:hidden; opacity:0; }
+tr-count .strip img { display:block; block-size:100%; max-inline-size:none; animation-name:strip; animation-iteration-count:infinite; will-change:transform; }
+tr-count.run .strip { opacity:1; } tr-count.run .fig > picture { opacity:0; }
+tr-count.paused .strip img { animation-play-state:paused; }
+@keyframes strip { to { transform:translateX(-100%); } }
+.num { position:absolute; inset-block-start:16%; inset-inline-end:7%; min-inline-size:1.6em; padding:2px 12px; border-radius:18px; text-align:center;
+  background:var(--accent); color:#fff; font-size:clamp(34px, 7vw, 56px); line-height:1.15; font-variant-numeric:tabular-nums; }
+.num.pop { animation:pop .35s ease-out; }
+@keyframes pop { 40% { transform:scale(1.18); } }
+.voice { position:absolute; inset-block-start:17%; inset-inline-start:6%; font-size:clamp(22px, 4vw, 30px); }
+tr-count.run .voice { animation:pop 2.584s ease-in-out infinite; }
+[dir="rtl"] tr-count .strip img { animation-name:strip-rtl; } @keyframes strip-rtl { to { transform:translateX(100%); } }
+
+/* фишки под кнопкой */
+.chips { list-style:none; display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:14px 0 0; order:6; }
+.chips li { padding:6px 12px; border-radius:999px; background:var(--tint); color:var(--accent); font-weight:600; font-size:var(--foot); }
+.hero .soon { order:7; } .hero .free { order:8; }
+
+/* бегущая лента упражнений (только transform; в lite и при «уменьшить движение» — листается пальцем) */
+.marquee { margin-block:36px 8px; }
+.mq-t { margin:0 4px 10px; color:var(--muted); font-weight:600; }
+.mq { overflow:hidden; margin-inline:calc(-1 * var(--pad)); -webkit-mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.mq-track { list-style:none; display:flex; gap:var(--gap); padding:0 var(--pad); margin:0; inline-size:max-content; }
+.mq-track li { flex:none; inline-size:150px; background:var(--card); border-radius:var(--r); padding:10px 12px 12px; }
+.mq-track li.gap { inline-size:0; padding:0; margin-inline-start:calc(-1 * var(--gap)); background:none; }
+.mq-track img { display:block; inline-size:100%; block-size:90px; object-fit:contain; }
+.mq-track b { display:block; margin-block-start:6px; font-weight:600; }
+.lite .mq { overflow-x:auto; scrollbar-width:none; } .lite .mq::-webkit-scrollbar { display:none; }
+.lite .mq-track li[aria-hidden] { display:none; }
+.rich .mq-track { animation:mq 36s linear infinite; }
+.rich .mq:hover .mq-track { animation-play-state:paused; }
+@keyframes mq { to { transform:translateX(-50%); } }
+[dir="rtl"] .rich .mq-track { animation-name:mq-rtl; } @keyframes mq-rtl { to { transform:translateX(50%); } }
+
+/* бенто: карточки разного размера с яркими кусками экранов */
+.big-h { font-size:clamp(28px, 5.4vw, 48px); line-height:1.1; letter-spacing:-.02em; margin:48px 4px 18px; }
+.cell { position:relative; overflow:hidden; display:flex; flex-direction:column; background:var(--card); border-radius:24px; padding:20px 20px 0; min-block-size:200px; }
+.cell h3 { margin:0 0 4px; font-size:clamp(21px, 3vw, 26px); line-height:1.2; letter-spacing:-.01em; }
+.cell p { margin:0 0 16px; color:var(--muted); }
+.cell .crop { margin-block-start:auto; margin-inline:-4px; }
+.cell .crop img { display:block; inline-size:100%; block-size:auto; max-block-size:340px; object-fit:cover; object-position:top; border-radius:18px 18px 0 0;
+  box-shadow:0 -1px 0 var(--sep); }
+.cell.big .crop img { max-block-size:420px; }
+.cell.dark { background:#111; color:#fff; padding-block-end:20px; justify-content:flex-end; min-block-size:180px; }
+.cell.dark p { color:#b8b8be; }
+.cell.warm { background:linear-gradient(135deg, #ffa21f, #f2622e); color:#fff; padding-block-end:20px; justify-content:flex-end; min-block-size:180px; }
+.cell.warm p { color:rgba(255,255,255,.9); }
+.bic { font-size:44px; line-height:1; margin-block-end:auto; padding-block-end:16px; }
+@media (prefers-color-scheme: dark) { .cell.dark { background:#1c1c1e; box-shadow:inset 0 0 0 1px #3a3a3c; } }
+@container (min-width: 640px) {
+    .cell { grid-column:span 3; }
+  .cell.big { grid-column:span 3; grid-row:span 2; }
+  .cell.tall { grid-column:span 3; grid-row:span 2; }
+  .cell:not(.big):not(.tall):not(.dark):not(.warm) { grid-column:span 2; }
+}
+
+/* появление при прокрутке — без JS, только в полной версии и где браузер умеет */
+@supports (animation-timeline: view()) {
+  .rich .reveal { animation:rise linear both; animation-timeline:view(); animation-range:entry 0% entry 60%; }
+  @keyframes rise { from { opacity:0; transform:translateY(28px) scale(.98); } }
+}
+@media (prefers-reduced-motion: reduce) { .rich .reveal, .rich .mq-track { animation:none; } .rich .mq { overflow-x:auto; } .rich .mq-track li[aria-hidden] { display:none; } }
+
+/* цены, вопросы, финал */
+.prices { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:var(--gap); }
+.price { background:var(--card); border-radius:var(--r); padding:20px; }
+.price span { font-size:30px; }
+.price h3 { margin:8px 0 4px; font-size:var(--title2); }
+.price p { margin:0; color:var(--muted); }
+.price + .price { box-shadow:inset 0 0 0 2px var(--accent); }
+.faq details { background:var(--card); border-radius:var(--r-btn); margin-block-end:8px; }
+.faq summary { display:flex; align-items:center; min-block-size:52px; padding:10px var(--pad); font-weight:600; cursor:pointer; list-style:none; }
+.faq summary::-webkit-details-marker { display:none; }
+.faq summary::after { content:"+"; margin-inline-start:auto; color:var(--accent); font-size:24px; font-weight:400; }
+.faq details[open] summary::after { content:"−"; }
+.faq details p { margin:0; padding:0 var(--pad) 14px; color:var(--muted); }
+.begin ol { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:var(--gap); counter-reset:s; }
+.begin li { background:var(--card); border-radius:var(--r); padding:14px 16px; display:flex; gap:10px; align-items:center; }
+.begin li span { font-size:24px; }
+.more-link { display:inline-flex; align-items:center; min-block-size:44px; margin-block-start:6px; margin-inline:4px; color:var(--muted); font-size:var(--foot); }
+.final { margin-block:56px 8px; padding:48px 20px; border-radius:28px; text-align:center; color:#fff;
+  background:radial-gradient(120% 90% at 50% 0%, rgba(250,115,33,.55), transparent 60%), #0b0b0d; }
+.final h2 { margin:0 0 6px; font-size:clamp(28px, 5vw, 44px); letter-spacing:-.01em; }
+.final p { margin:0 0 22px; color:#c7c7cc; }
+.note { margin-block:20px 0; margin-inline:4px; color:var(--muted); font-size:var(--foot); }
+.sticky { position:fixed; z-index:10; inset-inline:0; inset-block-end:0; display:flex; justify-content:center;
+  padding:10px var(--pad) max(10px, env(safe-area-inset-bottom)); background:var(--bg); border-block-start:1px solid var(--sep); }
+.sticky .cta { inline-size:min(100%, 420px); }
+/* RuStore вышел: в плавающей одна кнопка — своя для iPhone и для остальных */
+.sticky .go-tg, .ios .sticky .go-rustore { display:none; } .ios .sticky .go-tg { display:inline-flex; background:var(--accent); color:#fff; }
+.final .ctas { justify-content:center; } .final .quiet { background:rgba(255,255,255,.12); color:#fff; }
+.final .off { color:#c7c7cc; } .final .off small { background:rgba(255,255,255,.14); color:#fff; }
+.sticky[hidden] { display:none; }
+@media (min-width: 760px) { .sticky { display:none; } }
+.stores { display:flex; flex-wrap:wrap; gap:8px; }
+.store { display:inline-flex; flex-direction:column; justify-content:center; min-block-size:48px; padding:4px 14px; border-radius:var(--r-btn); background:var(--bg); color:var(--muted); line-height:1.15; cursor:default; }
+.store small { font-size:var(--foot); }
+.store b { color:var(--fg); }
+
+/* плитки упражнений (как на главной приложения); колонки — по ширине контейнера */
+.tiles { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--gap); }
+.tile { background:var(--card); border-radius:var(--r); padding:12px 12px 14px; }
+.tile img { display:block; inline-size:100%; block-size:clamp(84px, 24cqi, 120px); object-fit:contain; }
+.tile b { display:block; margin-block-start:8px; font-weight:600; }
+@container (min-width: 560px) { .tiles { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+
+/* плитки разделов инструкции */
+.tiles.nav a { display:flex; flex-direction:column; justify-content:center; gap:6px; min-block-size:92px; padding:12px 14px; background:var(--card); border-radius:var(--r);
+  color:var(--fg); text-decoration:none; font-weight:600; line-height:1.25; }
+.tiles.nav a span { font-size:28px; line-height:1; }
+.tiles.nav a:active { background:var(--sep); }
+
+/* «живой телефон»: <tr-steps> → <tr-phone> → <picture class="scr"> + кружок */
+tr-steps { display:grid; justify-items:center; --pw:min(68vw, 280px, calc((100vh - 300px) * .44)); }
+@supports (height:100dvh) { tr-steps { --pw:min(68vw, 280px, calc((100dvh - 300px) * .44)); } }
+tr-phone { display:block; position:relative; inline-size:var(--pw); aspect-ratio:1206 / 2622; box-sizing:content-box; padding:calc(var(--pw) * .035);
+  border-radius:calc(var(--pw) * .17); background:var(--frame); box-shadow:0 0 0 1px var(--frame-line); touch-action:pan-y; -webkit-user-select:none; user-select:none; }
+tr-phone::before { content:""; position:absolute; inset:calc(var(--pw) * .035); border-radius:calc(var(--pw) * .135); background:var(--bg); }
+tr-phone::after { content:""; position:absolute; inset-block-start:calc(var(--pw) * .035 + 1.1%); inset-inline-start:35%; inline-size:30%; block-size:3.3%; border-radius:999px; background:#000; pointer-events:none; z-index:1; }
+.scr { position:absolute; inset:calc(var(--pw) * .035); border-radius:calc(var(--pw) * .135); overflow:hidden; opacity:0; transform:translateX(12%);
+  transition:opacity .35s ease, transform .35s ease; pointer-events:none; }
+.scr img { display:block; inline-size:100%; block-size:100%; -webkit-user-drag:none; }
+.scr.on { opacity:1; transform:none; }
+.scr.back { transform:translateX(-12%); }
+[dir="rtl"] .scr { transform:translateX(-12%); } [dir="rtl"] .scr.back { transform:translateX(12%); } [dir="rtl"] .scr.on { transform:none; }
+.scr.instant { transition:none; }
+.lite .scr { transform:none; transition:opacity .18s linear; }
+/* кружок стоит по координатам снимка — снимок не зеркалится, поэтому left/top физические */
+.tap { position:absolute; z-index:2; inline-size:56px; block-size:56px; margin:-28px 0 0 -28px; padding:0; border-radius:50%; cursor:pointer;
+  border:2px solid #fff; background:rgba(250,115,33,.12); box-shadow:0 0 0 2px var(--accent), 0 2px 8px rgba(0,0,0,.25); }
+.tap::after { content:""; position:absolute; inset:-4px; border-radius:50%; border:2px solid var(--accent); opacity:0; pointer-events:none; }
+.tap.pulse::after { animation:pulse 1.6s ease-out infinite; }
+.lite .tap.pulse::after { animation-iteration-count:3; }
+@keyframes pulse { from { transform:scale(1); opacity:.8; } to { transform:scale(1.8); opacity:0; } }
+.cap { margin-block:14px 0; min-block-size:2.7em; text-align:center; font-size:18px; font-weight:600; max-inline-size:22em; }
+.pdots { display:flex; gap:6px; justify-content:center; margin-block:2px 6px; }
+.pdots i { inline-size:8px; block-size:8px; border-radius:50%; background:var(--sep); }
+.pdots i.on { background:var(--accent); }
+.hint { margin:0; color:var(--muted); font-size:var(--foot); text-align:center; }
+tr-steps.open tr-phone { cursor:pointer; }
+tr-steps.one .cap { min-block-size:0; }
+.after { margin-block:12px 0; margin-inline:4px; color:var(--muted); text-align:center; }
+@media (orientation: landscape) and (max-height: 500px) { tr-steps { --pw:min(40vw, calc(64dvh * .46)); } }
+@media (prefers-reduced-motion: reduce) { .scr, .scr.on, .scr.back { transition:none; transform:none; } .tap.pulse::after { animation:none; } }
+
+/* лента «куда ставить телефон» — пальцем, без JS */
+.hscroll { display:flex; gap:var(--gap); overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none;
+  margin-inline:calc(-1 * var(--pad)); padding-inline:var(--pad); padding-block-end:4px; scroll-padding-inline:var(--pad); }
+.hscroll::-webkit-scrollbar { display:none; }
+.hscroll figure { flex:0 0 78%; max-inline-size:300px; margin:0; scroll-snap-align:start; background:var(--card); border-radius:var(--r); padding:12px; }
+.hscroll img { display:block; inline-size:100%; block-size:170px; object-fit:contain; }
+.hscroll figcaption { margin-block-start:6px; color:var(--muted); font-size:var(--foot); }
+.hscroll figcaption b { display:block; color:var(--fg); font-size:var(--body); }
+
+/* место под рекламу: сейчас скрыто (hidden), включается в js/ads.js; размер задан заранее */
+tr-ad { display:block; margin-block-start:24px; }
+tr-ad[hidden] { display:none; }
+tr-ad::before { content:"Реклама"; display:block; margin-inline:4px; margin-block-end:6px; color:var(--muted); font-size:var(--foot); }
+:lang(en) tr-ad::before { content:"Ad"; }
+tr-ad a { display:block; background:var(--card); border-radius:var(--r); overflow:hidden; }
+tr-ad img { display:block; inline-size:100%; block-size:auto; aspect-ratio:2 / 1; object-fit:cover; }
+
+/* подвал сайта */
+footer.site { margin-block-start:24px; padding-block:28px calc(90px + env(safe-area-inset-bottom)); border-block-start:1px solid var(--sep); color:var(--muted); font-size:var(--foot); }
+.fcols { display:flex; flex-wrap:wrap; gap:16px 48px; justify-content:space-between; margin-block-end:16px; }
+.fcols p { margin:4px 0 8px; }
+.fcols ul { list-style:none; margin:0; padding:0; }
+.fcols ul a { display:inline-flex; align-items:center; min-block-size:44px; min-inline-size:44px; color:var(--fg); text-decoration:none; }
+.soc { display:flex; gap:4px; }
+.soc a { display:inline-grid; place-items:center; min-inline-size:44px; min-block-size:44px; border-radius:12px; background:var(--card); text-decoration:none; color:var(--fg); }
+.soc svg { inline-size:24px; block-size:24px; }
+.copy { margin:10px 0 0; }
+@media (min-width: 760px) { footer.site { padding-block-end:28px; } }
+.tier { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-block-end:10px; }
+.tier button { min-block-size:44px; padding-inline:14px; border-radius:12px; border:1px solid var(--sep); background:var(--card); color:var(--fg); font-size:var(--foot); cursor:pointer; }
+.tier button[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); font-weight:600; }
+
+/* полная версия: лёгкие тени на неподвижном */
+.rich .card, .rich .list, .rich .tile, .rich .tiles.nav a, .rich .price, .rich .cell:not(.dark) { box-shadow:0 1px 3px rgba(0,0,0,.06); }
+.rich tr-phone { box-shadow:0 0 0 1px var(--frame-line), 0 14px 30px rgba(0,0,0,.2); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration:.2s; }
+
+/* старые телефоны (iOS до 15, Android Chrome до 88): нет aspect-ratio — задаём высоту сами */
+@supports not (aspect-ratio: 1 / 1) {
+  tr-phone { block-size:calc(var(--pw) * 2.174); }
+  tr-count { block-size:0; padding-block-end:46%; }
+  tr-count .fig { block-size:0; padding-block-end:38.6%; }
+}

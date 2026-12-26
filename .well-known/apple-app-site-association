@@ -1,0 +1,19 @@
+{
+ "applinks": {
+  "details": [
+   {
+    "appIDs": [
+     "TEAMID_TODO.ru.tireykin.otzhimator"
+    ],
+    "components": [
+     {
+      "/": "/guide/*"
+     },
+     {
+      "/": "/en/guide/*"
+     }
+    ]
+   }
+  ]
+ }
+}
