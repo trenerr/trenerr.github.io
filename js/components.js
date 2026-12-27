@@ -1,5 +1,5 @@
 /* Веб-компоненты сайта Trenerr (без библиотек). Уровень сайта — класс rich/lite на <html> (ПРАВИЛА.md). */
-import { ADS } from './ads.js?v=6afaccb0';
+import { ADS } from './ads.js?v=ef4baef5';
 const H = document.documentElement;
 export const rich = () => H.classList.contains('rich');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -143,14 +143,20 @@ customElements.define('tr-count', class extends HTMLElement {
   }
 });
 
-/* полоски кадров сцен (счёт под прокрутку, медали, альпинист): только в rich и только у блоков, до которых дошли */
+/* рассказ и гора: сцена видна наполовину (или заняла пол-экрана — телефон лёжа) — играет один раз в своём темпе; ушла с экрана — в начало, вернулась — снова */
+function playSeen(box) {
+  if (!box || box.dataset.play || reduce || !('IntersectionObserver' in window)) return; box.dataset.play = '1'; box.classList.add('arm');
+  new IntersectionObserver(es => { const r = es[es.length - 1]; if (!r.isIntersecting) box.classList.remove('go'); else if (r.intersectionRatio >= .5 || r.intersectionRect.height >= innerHeight / 2) box.classList.add('go'); }, { threshold: [0, .1, .2, .3, .4, .5] }).observe(box);
+}
+
+/* полоски кадров сцен (рассказ, медали, альпинист): только в rich и только у блоков, до которых дошли */
 export function loadStrips(root) {
   if (!rich()) return;
   if (document.readyState !== 'complete') { addEventListener('load', () => loadStrips(root), { once: true }); return; }   // сначала первый экран
   root.querySelectorAll('[data-strip]:not([data-st])').forEach(el => {
     el.dataset.st = '1'; el.style.setProperty('--f', el.dataset.frames);
     const im = new Image(); im.alt = ''; im.decoding = 'async'; im.className = 'st';
-    im.onload = () => { const on = () => el.classList.add('on'); im.decode ? im.decode().then(on, on) : on(); }; im.src = el.dataset.strip; el.append(im);
+    im.onload = () => { const on = () => { el.classList.add('on'); playSeen(el.closest('.story-stage, .mount-pic')); }; im.decode ? im.decode().then(on, on) : on(); }; im.src = el.dataset.strip; el.append(im);
   });
 }
 

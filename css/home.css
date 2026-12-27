@@ -161,7 +161,30 @@ tr-medal picture, tr-medal picture img { display:block; inline-size:100%; block-
 @keyframes cone { 50% { opacity:.55; } }
 .rich .mv li, .rich .tstep { box-shadow:0 1px 3px rgba(0,0,0,.06); }
 .rich tr-medal { filter:drop-shadow(0 18px 22px rgba(0,0,0,.45)); }
-.rich .climber.on > img.st { animation:strip 1.1s steps(16) infinite; }
+/* рассказ и гора идут по времени, а не за пальцем (составитель, 27.12: «очень быстро отжимается»): js ставит arm — сцена готова, go — видна */
+@keyframes cnt { from { --n:7; } to { --n:10; } }
+@keyframes glow { 0%, 88% { opacity:.25; } 100% { opacity:1; } }
+@keyframes medal { 0%, 86% { opacity:0; transform:rotate(-24deg) scale(.4); } 96% { opacity:1; transform:rotate(5deg) scale(1.08); } 100% { opacity:1; transform:none; } }
+@keyframes climb { 0% { transform:translate(5.5cqi, 90.3cqi); } 14.3% { transform:translate(25.5cqi, 78.1cqi); } 28.6% { transform:translate(33.5cqi, 64.8cqi); }
+  42.9% { transform:translate(53.5cqi, 49.3cqi); } 57.1% { transform:translate(55.5cqi, 36cqi); } 71.4% { transform:translate(52.5cqi, 24.9cqi); }
+  85.7% { transform:translate(52.5cqi, 11.6cqi); } 100% { transform:translate(45.5cqi, 1.6cqi); } }
+@keyframes top-in { 0%, 98% { opacity:0; } 100% { opacity:1; } }
+@keyframes top-out { 0%, 98% { opacity:1; } 100% { opacity:0; } }
+@media (prefers-reduced-motion: no-preference) {
+  /* три повтора в темпе первого экрана (2,584 с), счёт 7 → 10 — в конце каждого; потом свет и медаль */
+  .rich .story-stage { --t:7.752s; }
+  .rich .story-stage.arm .snum { --n:7; } .rich .story-stage.arm::before { opacity:.25; } .rich .story-stage.arm .smedal { opacity:0; }
+  .rich .story-stage.go .snum { animation:cnt var(--t) steps(3, jump-end) both; }
+  .rich .story-stage.go .sfig.on > img.st { animation:strip-f 2.584s steps(var(--f), jump-none) 3 both; }
+  .rich .story-stage.go::before { animation:glow 9s linear both; }
+  .rich .story-stage.go .smedal { animation:medal 9s linear both; }
+  /* альпинист: маршрут за 12 с, шаг — 1,5 с; дошёл — стоит на вершине */
+  .rich .mount-pic.arm .climber { left:0; top:0; inline-size:9cqi; transform:translate(5.5cqi, 90.3cqi); }
+  .rich .mount-pic.go .climber { animation:climb 12s linear both; }
+  .rich .mount-pic.go .climber .ct { animation:top-in 12s linear both; }
+  .rich .mount-pic.go .climber.on > img.st { animation:strip 1.5s steps(16) infinite, top-out 12s linear both; }
+  .rich .mount-pic.arm .climber.on > .cw { opacity:0; }
+}
 @media (hover: hover) { .rich .mv li { transition:transform .25s ease-out; } .rich .mv li:hover { transform:translateY(-6px); } }
 
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
@@ -175,28 +198,6 @@ tr-medal picture, tr-medal picture img { display:block; inline-size:100%; block-
   .rich .medal-row li { animation:medal-in linear both; animation-timeline:view(); animation-range:entry 0% cover 42%; }
   .rich .medal-row li:nth-child(2) { animation-range:entry 12% cover 46%; } .rich .medal-row li:nth-child(3) { animation-range:entry 24% cover 50%; } .rich .medal-row li:nth-child(4) { animation-range:entry 36% cover 54%; }
   @keyframes medal-in { from { opacity:0; transform:translateY(70%) rotate(-14deg) scale(.7); } }
-  /* гора: альпинист идёт по маршруту (точки — как у линии, в долях ширины картинки) */
-  .rich .mount-pic { view-timeline:--mount block; --mr:cover 20% cover 56%; }
-  .rich .climber { left:0; top:0; inline-size:9cqi; animation:climb linear both; animation-timeline:--mount; animation-range:var(--mr); }
-  @keyframes climb { 0% { transform:translate(5.5cqi, 90.3cqi); } 14.3% { transform:translate(25.5cqi, 78.1cqi); } 28.6% { transform:translate(33.5cqi, 64.8cqi); }
-    42.9% { transform:translate(53.5cqi, 49.3cqi); } 57.1% { transform:translate(55.5cqi, 36cqi); } 71.4% { transform:translate(52.5cqi, 24.9cqi); }
-    85.7% { transform:translate(52.5cqi, 11.6cqi); } 100% { transform:translate(45.5cqi, 1.6cqi); } }
-  .rich .climber .ct { animation:top-in linear both; animation-timeline:--mount; animation-range:var(--mr); }
-  .rich .climber .cw { animation:top-out linear both; animation-timeline:--mount; animation-range:var(--mr); }
-  .rich .climber.on > img.st { animation:strip 1.1s steps(16) infinite, top-out linear both; animation-timeline:auto, --mount; animation-range:normal, var(--mr); }
-  .rich .climber.on > .cw { animation:none; opacity:0; }
-  @keyframes top-in { 0%, 95% { opacity:0; } 98%, 100% { opacity:1; } }
-  @keyframes top-out { 0%, 95% { opacity:1; } 98%, 100% { opacity:0; } }
-
-  /* рассказ: три повтора и счёт 7 → 10, пока блок проезжает мимо; на третьем — свет и медаль. Экран не держим никогда */
-  .rich .story-in { view-timeline:--story block; --sr:cover 24% cover 52%; }
-  .rich .snum { animation:cnt linear both; animation-timing-function:steps(3, jump-end); animation-timeline:--story; animation-range:var(--sr); }
-  @keyframes cnt { from { --n:7; } to { --n:10; } }
-  .rich .sfig.on > img.st { animation:strip-f linear both; animation-timing-function:steps(var(--f), jump-none); animation-iteration-count:3; animation-timeline:--story; animation-range:var(--sr); }
-  .rich .story-stage::before { animation:glow linear both; animation-timeline:--story; animation-range:var(--sr); }
-  @keyframes glow { 0%, 88% { opacity:.25; } 100% { opacity:1; } }
-  .rich .smedal { animation:medal linear both; animation-timeline:--story; animation-range:var(--sr); }
-  @keyframes medal { 0%, 86% { opacity:0; transform:rotate(-24deg) scale(.4); } 96% { opacity:1; transform:rotate(5deg) scale(1.08); } 100% { opacity:1; transform:none; } }
   /* экраны: телефон поднимается и выпрямляется, пока карточка входит */
   .rich .tstep tr-phone { animation:phone-in linear both; animation-timeline:view(); animation-range:entry 0% cover 42%; }
   @keyframes phone-in { from { transform:perspective(1200px) translateY(14%) rotateX(14deg); } }
