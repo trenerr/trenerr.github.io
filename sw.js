@@ -1,8 +1,8 @@
-/* Trenerr — работа без интернета. Версия 2ca51dcd (ставит build.py).
+/* Trenerr — работа без интернета. Версия d21caf6d (ставит build.py).
    Оболочка (страницы-основы, стили, скрипты, значок) — всегда. Страницы — «сначала сеть, без сети — из кэша»; у сети всегда спрашиваем,
    не поменялась ли страница (cache: 'no-cache'), иначе браузер отдаёт свою старую копию. Стили, скрипты и картинки — с отпечатком в адресе.
    Картинки — кэшируются только в полной версии (rich); в лёгкой — только оболочка. */
-const V = 'trenerr2-2ca51dcd', SHELL = ["/", "/guide/", "/support/", "/css/style.css?v=2ca51dcd", "/css/home.css?v=2ca51dcd", "/css/pages.css?v=2ca51dcd", "/js/site.js?v=2ca51dcd", "/js/components.js?v=2ca51dcd", "/js/ads.js?v=2ca51dcd", "/img/icon-192.avif?v=3aff34", "/img/icon-192.webp?v=a334e2", "/favicon.png", "/en/"];
+const V = 'trenerr2-d21caf6d', SHELL = ["/", "/guide/", "/support/", "/css/style.css?v=d21caf6d", "/css/home.css?v=d21caf6d", "/css/pages.css?v=d21caf6d", "/js/site.js?v=d21caf6d", "/js/components.js?v=d21caf6d", "/js/ads.js?v=d21caf6d", "/img/icon-192.avif?v=3aff34", "/img/icon-192.webp?v=a334e2", "/favicon.png", "/en/"];
 let tier = 'lite';
 const net = (r, o) => fetch(r, o).catch(() => fetch(r));   // сеть моргнула — одна повторная попытка
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'no-cache' })))).then(() => self.skipWaiting())); });

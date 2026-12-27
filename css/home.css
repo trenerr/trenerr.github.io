@@ -86,10 +86,14 @@ tr-count.stage .num::after { content:""; position:absolute; top:97%; right:24%; 
 .tt { order:-1; }
 .tt h3 { margin:0 0 6px; font-size:clamp(24px, 3.4vw, 34px); line-height:1.08; letter-spacing:-.03em; text-wrap:balance; }
 .tt p { margin:0; color:var(--muted); font-size:clamp(17px, 2vw, 20px); text-wrap:balance; }
-.tstep tr-phone { margin-block-end:-34%; }
-@media (min-width: 760px) { .tour-steps { grid-template-columns:repeat(3, minmax(0, 1fr)); } .tstep { --pw:min(21vw, 230px); } }
+.tstep { grid-template-columns:minmax(0, 1fr); align-content:start; }
+.tstep tr-phone { margin-block-end:calc(var(--pw) * -.87); }   
+.t-result { --pw:min(74vw, 300px); }   
+.tstep.t-result tr-phone { margin-block-end:calc(var(--pw) * -1.2); }
+@media (min-width: 760px) { .tour-steps { grid-template-columns:repeat(3, minmax(0, 1fr)); } .tstep { --pw:min(21vw, 230px); } .t-result { --pw:min(21.5vw, 288px); } }
 .mount { padding-block:clamp(48px, 9vw, 104px) 0; }
 .mount-in { display:grid; gap:22px; align-items:center; }
+.mount-txt h2 span { display:block; }
 @media (min-width: 860px) { .mount-in { grid-template-columns:1fr 1.05fr; gap:56px; } }
 .mount-pic { position:relative; overflow:hidden; aspect-ratio:1080 / 1197; border-radius:32px; background:#59a7f0; container-type:inline-size; }
 .mp, .mp img { display:block; inline-size:100%; block-size:100%; } .mp img { object-fit:cover; }
