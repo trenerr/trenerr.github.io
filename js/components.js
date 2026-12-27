@@ -1,5 +1,5 @@
 /* Веб-компоненты сайта Trenerr (без библиотек). Уровень сайта — класс rich/lite на <html> (ПРАВИЛА.md). */
-import { ADS } from './ads.js?v=56c11d26';
+import { ADS } from './ads.js?v=2ca51dcd';
 const H = document.documentElement;
 export const rich = () => H.classList.contains('rich');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

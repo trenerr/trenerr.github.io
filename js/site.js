@@ -1,5 +1,5 @@
 /* Trenerr — сайт: уровень lite/rich, переключатель, ленивые блоки, предложение языка, работа без интернета. */
-import { rich, loadPic, loadStrips, fps, pickMoves, runCounts } from './components.js?v=56c11d26';
+import { rich, loadPic, loadStrips, fps, pickMoves, runCounts } from './components.js?v=2ca51dcd';
 const D = document, H = D.documentElement;
 const save = t => { try { sessionStorage.setItem('tier', t); } catch (e) {} };
 
