@@ -1,7 +1,3 @@
-/* Trenerr — сайт-реклама в стиле приложения: токены, карточки, шрифт и цвета — из приложения (графика/ПРАВИЛА.md),
-   а раскладка — сайтовая: шапка, широкие блоки, крупная демонстрация. Токены — из приложения (графика/ПРАВИЛА.md, card() в коде).
-   Логические свойства (inline/block) — чтобы языки справа налево включались через dir="rtl".
-   Лёгкий уровень — по умолчанию; эффекты только под .rich. Анимируем только transform и opacity. */
 :root {
   --bg:#f2f2f7; --card:#fff; --fg:#000; --muted:#6c6c70; --sep:rgba(60,60,67,.18); --accent:#fa7321; --tint:rgba(250,115,33,.12);
   --frame:#1c1c1e; --frame-line:transparent;
@@ -24,8 +20,6 @@ picture { display:block; }
 a { color:var(--accent); }
 button { font:inherit; -webkit-appearance:none; appearance:none; }
 :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
-
-/* шапка сайта */
 header.site { display:flex; align-items:center; gap:8px; min-block-size:60px; padding-block-start:env(safe-area-inset-top); }
 .brand { display:inline-flex; align-items:center; gap:10px; min-block-size:44px; color:var(--fg); text-decoration:none; font-weight:700; font-size:20px; }
 .brand img { border-radius:9px; }
@@ -46,8 +40,6 @@ header.site .pill { margin-inline-start:auto; }
 h1 { font-size:var(--large-title); line-height:1.2; font-weight:700; margin:0; letter-spacing:-.01em; }
 .sub { margin:0; color:var(--muted); }
 .sh { font-size:var(--title2); font-weight:700; margin-block:28px 10px; margin-inline:4px; display:flex; align-items:center; gap:8px; }
-
-/* карточка и строки, как inset grouped в iOS */
 .card { background:var(--card); border-radius:var(--r); padding:var(--pad); }
 .list { background:var(--card); border-radius:var(--r); padding:0; margin:0; list-style:none; overflow:hidden; }
 .row { display:flex; align-items:center; gap:12px; min-block-size:52px; padding:10px var(--pad); color:var(--fg); text-decoration:none; position:relative; }
@@ -58,8 +50,6 @@ h1 { font-size:var(--large-title); line-height:1.2; font-weight:700; margin:0; l
 a.row::after { content:"›"; color:var(--muted); font-size:26px; line-height:1; margin-inline-start:4px; }
 [dir="rtl"] a.row::after { content:"‹"; }
 a.row:active { background:var(--sep); }
-
-/* первый экран */
 .lead { margin:0 0 12px; }
 .hero { display:grid; gap:24px; align-items:center; padding-block:12px 8px; }
 .kicker { margin:0 0 8px; color:var(--accent); font-weight:700; }
@@ -74,15 +64,12 @@ a.row:active { background:var(--sep); }
 .cta.off small { padding:2px 8px; border-radius:999px; background:var(--tint); color:var(--accent); font-size:14px; font-weight:600; }
 .free { margin:14px 0 0; color:var(--muted); font-size:var(--foot); }
 .soon { margin:12px 0 0; color:var(--muted); font-size:var(--foot); } .soon b { color:var(--fg); font-weight:600; }
-/* на телефоне «камера» сразу под заголовком */
 .htxt { display:contents; }
 .hero .kicker { order:1; } .hero h1 { order:2; margin-block-end:0; } .hvis { order:3; } .hero .lead { order:4; margin-block-end:0; }
 .ctas { order:5; } .soon { order:6; } .free { order:7; }
 .hero { gap:14px; }
 @container (min-width: 860px) { .hero { grid-template-columns:1.05fr 1fr; gap:40px; padding-block:40px 24px; } .htxt { display:block; }
   .hero h1 { margin-block-end:14px; } .hero .lead { margin-block-end:20px; } .tiles { grid-template-columns:repeat(4, minmax(0, 1fr)); } }
-
-/* «камера»: телефон лёжа, человек и счёт */
 tr-count { position:relative; display:block; aspect-ratio:19.5 / 9; border-radius:clamp(22px, 5vw, 40px); padding:clamp(8px, 1.6vw, 14px);
   background:var(--frame); box-shadow:0 0 0 1px var(--frame-line); }
 tr-count::before { content:""; position:absolute; inset:clamp(8px, 1.6vw, 14px); border-radius:clamp(14px, 3.6vw, 28px);
@@ -102,13 +89,9 @@ tr-count.paused .strip img { animation-play-state:paused; }
 .voice { position:absolute; inset-block-start:17%; inset-inline-start:6%; font-size:clamp(22px, 4vw, 30px); }
 tr-count.run .voice { animation:pop 2.584s ease-in-out infinite; }
 [dir="rtl"] tr-count .strip img { animation-name:strip-rtl; } @keyframes strip-rtl { to { transform:translateX(100%); } }
-
-/* фишки под кнопкой */
 .chips { list-style:none; display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:14px 0 0; order:6; }
 .chips li { padding:6px 12px; border-radius:999px; background:var(--tint); color:var(--accent); font-weight:600; font-size:var(--foot); }
 .hero .soon { order:7; } .hero .free { order:8; }
-
-/* бегущая лента упражнений (только transform; в lite и при «уменьшить движение» — листается пальцем) */
 .marquee { margin-block:36px 8px; }
 .mq-t { margin:0 4px 10px; color:var(--muted); font-weight:600; }
 .mq { overflow:hidden; margin-inline:calc(-1 * var(--pad)); -webkit-mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
@@ -123,8 +106,6 @@ tr-count.run .voice { animation:pop 2.584s ease-in-out infinite; }
 .rich .mq:hover .mq-track { animation-play-state:paused; }
 @keyframes mq { to { transform:translateX(-50%); } }
 [dir="rtl"] .rich .mq-track { animation-name:mq-rtl; } @keyframes mq-rtl { to { transform:translateX(50%); } }
-
-/* бенто: карточки разного размера с яркими кусками экранов */
 .big-h { font-size:clamp(28px, 5.4vw, 48px); line-height:1.1; letter-spacing:-.02em; margin:48px 4px 18px; }
 .cell { position:relative; overflow:hidden; display:flex; flex-direction:column; background:var(--card); border-radius:24px; padding:20px 20px 0; min-block-size:200px; }
 .cell h3 { margin:0 0 4px; font-size:clamp(21px, 3vw, 26px); line-height:1.2; letter-spacing:-.01em; }
@@ -145,15 +126,11 @@ tr-count.run .voice { animation:pop 2.584s ease-in-out infinite; }
   .cell.tall { grid-column:span 3; grid-row:span 2; }
   .cell:not(.big):not(.tall):not(.dark):not(.warm) { grid-column:span 2; }
 }
-
-/* появление при прокрутке — без JS, только в полной версии и где браузер умеет */
 @supports (animation-timeline: view()) {
   .rich .reveal { animation:rise linear both; animation-timeline:view(); animation-range:entry 0% entry 60%; }
   @keyframes rise { from { opacity:0; transform:translateY(28px) scale(.98); } }
 }
 @media (prefers-reduced-motion: reduce) { .rich .reveal, .rich .mq-track { animation:none; } .rich .mq { overflow-x:auto; } .rich .mq-track li[aria-hidden] { display:none; } }
-
-/* цены, вопросы, финал */
 .prices { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:var(--gap); }
 .price { background:var(--card); border-radius:var(--r); padding:20px; }
 .price span { font-size:30px; }
@@ -178,8 +155,9 @@ tr-count.run .voice { animation:pop 2.584s ease-in-out infinite; }
 .sticky { position:fixed; z-index:10; inset-inline:0; inset-block-end:0; display:flex; justify-content:center;
   padding:10px var(--pad) max(10px, env(safe-area-inset-bottom)); background:var(--bg); border-block-start:1px solid var(--sep); }
 .sticky .cta { inline-size:min(100%, 420px); }
-/* RuStore вышел: в плавающей одна кнопка — своя для iPhone и для остальных */
 .sticky .go-tg, .ios .sticky .go-rustore { display:none; } .ios .sticky .go-tg { display:inline-flex; background:var(--accent); color:#fff; }
+.share { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-block-size:48px; margin-block-start:14px; padding-inline:18px; border:0; border-radius:999px; background:none; color:inherit; font:inherit; font-weight:600; cursor:pointer; }
+.share[hidden] { display:none; } .share svg { inline-size:22px; block-size:22px; }
 .final .ctas { justify-content:center; } .final .quiet { background:rgba(255,255,255,.12); color:#fff; }
 .final .off { color:#c7c7cc; } .final .off small { background:rgba(255,255,255,.14); color:#fff; }
 .sticky[hidden] { display:none; }
@@ -188,21 +166,15 @@ tr-count.run .voice { animation:pop 2.584s ease-in-out infinite; }
 .store { display:inline-flex; flex-direction:column; justify-content:center; min-block-size:48px; padding:4px 14px; border-radius:var(--r-btn); background:var(--bg); color:var(--muted); line-height:1.15; cursor:default; }
 .store small { font-size:var(--foot); }
 .store b { color:var(--fg); }
-
-/* плитки упражнений (как на главной приложения); колонки — по ширине контейнера */
 .tiles { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--gap); }
 .tile { background:var(--card); border-radius:var(--r); padding:12px 12px 14px; }
 .tile img { display:block; inline-size:100%; block-size:clamp(84px, 24cqi, 120px); object-fit:contain; }
 .tile b { display:block; margin-block-start:8px; font-weight:600; }
 @container (min-width: 560px) { .tiles { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
-
-/* плитки разделов инструкции */
 .tiles.nav a { display:flex; flex-direction:column; justify-content:center; gap:6px; min-block-size:92px; padding:12px 14px; background:var(--card); border-radius:var(--r);
   color:var(--fg); text-decoration:none; font-weight:600; line-height:1.25; }
 .tiles.nav a span { font-size:28px; line-height:1; }
 .tiles.nav a:active { background:var(--sep); }
-
-/* «живой телефон»: <tr-steps> → <tr-phone> → <picture class="scr"> + кружок */
 tr-steps { display:grid; justify-items:center; --pw:min(68vw, 280px, calc((100vh - 300px) * .44)); }
 @supports (height:100dvh) { tr-steps { --pw:min(68vw, 280px, calc((100dvh - 300px) * .44)); } }
 tr-phone { display:block; position:relative; inline-size:var(--pw); aspect-ratio:1206 / 2622; box-sizing:content-box; padding:calc(var(--pw) * .035);
@@ -217,7 +189,6 @@ tr-phone::after { content:""; position:absolute; inset-block-start:calc(var(--pw
 [dir="rtl"] .scr { transform:translateX(-12%); } [dir="rtl"] .scr.back { transform:translateX(12%); } [dir="rtl"] .scr.on { transform:none; }
 .scr.instant { transition:none; }
 .lite .scr { transform:none; transition:opacity .18s linear; }
-/* кружок стоит по координатам снимка — снимок не зеркалится, поэтому left/top физические */
 .tap { position:absolute; z-index:2; inline-size:56px; block-size:56px; margin:-28px 0 0 -28px; padding:0; border-radius:50%; cursor:pointer;
   border:2px solid #fff; background:rgba(250,115,33,.12); box-shadow:0 0 0 2px var(--accent), 0 2px 8px rgba(0,0,0,.25); }
 .tap::after { content:""; position:absolute; inset:-4px; border-radius:50%; border:2px solid var(--accent); opacity:0; pointer-events:none; }
@@ -234,8 +205,6 @@ tr-steps.one .cap { min-block-size:0; }
 .after { margin-block:12px 0; margin-inline:4px; color:var(--muted); text-align:center; }
 @media (orientation: landscape) and (max-height: 500px) { tr-steps { --pw:min(40vw, calc(64dvh * .46)); } }
 @media (prefers-reduced-motion: reduce) { .scr, .scr.on, .scr.back { transition:none; transform:none; } .tap.pulse::after { animation:none; } }
-
-/* лента «куда ставить телефон» — пальцем, без JS */
 .hscroll { display:flex; gap:var(--gap); overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none;
   margin-inline:calc(-1 * var(--pad)); padding-inline:var(--pad); padding-block-end:4px; scroll-padding-inline:var(--pad); }
 .hscroll::-webkit-scrollbar { display:none; }
@@ -243,16 +212,12 @@ tr-steps.one .cap { min-block-size:0; }
 .hscroll img { display:block; inline-size:100%; block-size:170px; object-fit:contain; }
 .hscroll figcaption { margin-block-start:6px; color:var(--muted); font-size:var(--foot); }
 .hscroll figcaption b { display:block; color:var(--fg); font-size:var(--body); }
-
-/* место под рекламу: сейчас скрыто (hidden), включается в js/ads.js; размер задан заранее */
 tr-ad { display:block; margin-block-start:24px; }
 tr-ad[hidden] { display:none; }
 tr-ad::before { content:"Реклама"; display:block; margin-inline:4px; margin-block-end:6px; color:var(--muted); font-size:var(--foot); }
 :lang(en) tr-ad::before { content:"Ad"; }
 tr-ad a { display:block; background:var(--card); border-radius:var(--r); overflow:hidden; }
 tr-ad img { display:block; inline-size:100%; block-size:auto; aspect-ratio:2 / 1; object-fit:cover; }
-
-/* подвал сайта */
 footer.site { margin-block-start:24px; padding-block:28px calc(90px + env(safe-area-inset-bottom)); border-block-start:1px solid var(--sep); color:var(--muted); font-size:var(--foot); }
 .fcols { display:flex; flex-wrap:wrap; gap:16px 48px; justify-content:space-between; margin-block-end:16px; }
 .fcols p { margin:4px 0 8px; }
@@ -266,13 +231,9 @@ footer.site { margin-block-start:24px; padding-block:28px calc(90px + env(safe-a
 .tier { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-block-end:10px; }
 .tier button { min-block-size:44px; padding-inline:14px; border-radius:12px; border:1px solid var(--sep); background:var(--card); color:var(--fg); font-size:var(--foot); cursor:pointer; }
 .tier button[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); font-weight:600; }
-
-/* полная версия: лёгкие тени на неподвижном */
 .rich .card, .rich .list, .rich .tile, .rich .tiles.nav a, .rich .price, .rich .cell:not(.dark) { box-shadow:0 1px 3px rgba(0,0,0,.06); }
 .rich tr-phone { box-shadow:0 0 0 1px var(--frame-line), 0 14px 30px rgba(0,0,0,.2); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration:.2s; }
-
-/* старые телефоны (iOS до 15, Android Chrome до 88): нет aspect-ratio — задаём высоту сами */
 @supports not (aspect-ratio: 1 / 1) {
   tr-phone { block-size:calc(var(--pw) * 2.174); }
   tr-count { block-size:0; padding-block-end:46%; }

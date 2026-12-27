@@ -1,5 +1,5 @@
 /* Trenerr — сайт: уровень lite/rich, переключатель, ленивые блоки, предложение языка, работа без интернета. */
-import { rich, loadPic, loadStrips, fps, pickMoves, runCounts } from './components.js?v=ef4baef5';
+import { rich, loadPic, loadStrips, fps, pickMoves, runCounts } from './components.js?v=56c11d26';
 const D = document, H = D.documentElement;
 const save = t => { try { sessionStorage.setItem('tier', t); } catch (e) {} };
 
@@ -43,6 +43,18 @@ if (t0 === 'probe') {
 } else if (t0 === 'rich') {
   if (D.readyState === 'complete') setTier('rich', false); else addEventListener('load', () => setTier('rich', false));
 } else setTier('lite', false);
+
+/* «Поделиться»: окно телефона; где его нет — копируем ссылку */
+D.querySelectorAll('.share').forEach(b => {
+  if (!navigator.share && !navigator.clipboard) return; b.hidden = false; const s = b.querySelector('span'), was = s.textContent;
+  b.addEventListener('click', async () => {
+    const { url, text, done } = b.dataset;
+    try {
+      if (navigator.share) return await navigator.share({ title: 'Trenerr', text, url });
+      await navigator.clipboard.writeText(url); s.textContent = done; setTimeout(() => { s.textContent = was; }, 2500);
+    } catch (e) {}   // закрыл окно — ничего не делаем
+  });
+});
 
 /* ненавязчиво предложить язык браузера (без переадресации) */
 try {
